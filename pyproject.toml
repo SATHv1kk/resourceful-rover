@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resourceful-rover"
+version = "1.0.0"
+description = "The Resourceful Rover: an RL-driven Mars colony survival game solved with tabular Q-learning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sathvik Koti", email = "sathvik.koti.2025@mumail.ie" }]
+keywords = [
+    "reinforcement-learning",
+    "q-learning",
+    "grid-world",
+    "mars",
+    "tabular-methods",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "matplotlib>=3.5", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/SATHv1kk/resourceful-rover"
+Repository = "https://github.com/SATHv1kk/resourceful-rover"
+Issues = "https://github.com/SATHv1kk/resourceful-rover/issues"
+
+[project.scripts]
+rover = "resourceful_rover.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: longer training checks; deselect with -m 'not slow'"]
+
+[tool.ruff]
+line-length = 90
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

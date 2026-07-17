@@ -1,0 +1,4 @@
+# Runtime and figure dependencies.
+# For the test suite and linter use: pip install -e ".[dev]"
+numpy>=1.21
+matplotlib>=3.5

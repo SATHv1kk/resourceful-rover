@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "The Resourceful Rover: An RL-Driven Mars Colony Survival Game"
+abstract: >-
+  A reference implementation of a tabular Q-learning agent for a randomized
+  10x10 Martian grid world in which a rover harvests water ice and delivers it
+  to a colony base under constant water depletion. The agent learns over a
+  position-only state, which demonstrates both the viability of core RL
+  principles and the cost of an impoverished state representation.
+type: software
+authors:
+  - family-names: Koti
+    given-names: Sathvik
+    affiliation: "Maynooth University, Robotics and Embedded AI"
+    email: sathvik.koti.2025@mumail.ie
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/SATHv1kk/resourceful-rover"
+keywords:
+  - reinforcement learning
+  - q-learning
+  - tabular methods
+  - grid world
+  - state representation
+references:
+  - type: book
+    title: "Reinforcement Learning: An Introduction"
+    edition: "2nd"
+    authors:
+      - family-names: Sutton
+        given-names: "Richard S."
+      - family-names: Barto
+        given-names: "Andrew G."
+    publisher:
+      name: "MIT Press"
+    year: 2018
+  - type: article
+    title: "Q-learning"
+    authors:
+      - family-names: Watkins
+        given-names: "Christopher J. C. H."
+      - family-names: Dayan
+        given-names: Peter
+    journal: "Machine Learning"
+    volume: 8
+    start: 279
+    end: 292
+    year: 1992
