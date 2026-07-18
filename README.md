@@ -6,7 +6,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A reference implementation of the tabular Q-learning experiment from *"The Resourceful Rover: An RL-Driven Mars Colony Survival Game"* by **Sathvik Koti** (Robotics and Embedded AI, Maynooth University).
+A reference implementation of the tabular Q-learning experiment from *"The Resourceful Rover: An RL-Driven Mars Colony Survival Game"* by **Sathvik** (Robotics and Embedded AI, Maynooth University).
 
 A rover on a randomized 10×10 Martian grid must harvest water ice and deliver it to the colony base while the colony's water supply drains one unit per time step. The agent learns with tabular Q-learning over a **position-only state**, and the experiment's purpose is to show exactly what that simplification costs: the agent learns to navigate and deliver, but its reward plateaus below zero because it cannot see the colony's water level or the ice it is carrying.
 
@@ -163,7 +163,7 @@ The paper's own roadmap, in rough order of expected payoff:
 
 ```bibtex
 @misc{koti2025resourcefulrover,
-  author = {Koti, Sathvik},
+  author = {Sathvik},
   title  = {The Resourceful Rover: An RL-Driven Mars Colony Survival Game},
   year   = {2025},
   school = {Maynooth University},

@@ -1,7 +1,7 @@
 """The Resourceful Rover: an RL-driven Mars colony survival game.
 
 A reference implementation of the tabular Q-learning experiment described in
-"The Resourceful Rover: An RL-Driven Mars Colony Survival Game" by Sathvik Koti
+"The Resourceful Rover: An RL-Driven Mars Colony Survival Game" by Sathvik
 (Robotics and Embedded AI, Maynooth University).
 """
 

@@ -9,10 +9,10 @@ abstract: >-
   principles and the cost of an impoverished state representation.
 type: software
 authors:
-  - family-names: Koti
+  - family-names: ""
     given-names: Sathvik
     affiliation: "Maynooth University, Robotics and Embedded AI"
-    email: sathvik.koti.2025@mumail.ie
+    email: sathvikkoti007@gmail.com
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/SATHv1kk/resourceful-rover"

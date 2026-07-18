@@ -9,7 +9,7 @@ description = "The Resourceful Rover: an RL-driven Mars colony survival game sol
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Sathvik Koti", email = "sathvik.koti.2025@mumail.ie" }]
+authors = [{ name = "Sathvik", email = "sathvikkoti007@gmail.com" }]
 keywords = [
     "reinforcement-learning",
     "q-learning",
