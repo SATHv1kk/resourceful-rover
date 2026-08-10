@@ -14,7 +14,8 @@ A rover on a randomized 10×10 Martian grid must harvest water ice and deliver i
 
 ## Result
 
-Reproduced from the paper's own configuration — 10 independent runs × 5000 episodes, 100-episode moving average:
+I ran this with the paper's own configuration — 10 independent runs × 5000 episodes, 100-episode
+moving average — and it lines up well:
 
 | Metric | Paper | This implementation |
 | --- | --- | --- |
@@ -23,7 +24,9 @@ Reproduced from the paper's own configuration — 10 independent runs × 5000 ep
 | Smoothed reward near episode 4600 | ~ -108 | **-108.1** |
 | Where the curve climbs | eps. 1500–4500 | -125.1 → -108.1 across that span |
 
-The curve's shape matches the paper's Figure 1: an initial dip as the agent starts paying real movement costs, a climb concentrated between episodes 1500 and 4500, and a plateau that stays negative.
+The shape matches Figure 1 from the paper too: an initial dip as the agent starts paying real
+movement costs, a climb concentrated between episodes 1500 and 4500, then a plateau that stays
+negative.
 
 ## Install
 
@@ -110,18 +113,34 @@ Q(s'_t, A_t) <- Q(s'_t, A_t) + α [ R_{t+1} + γ max_a' Q(s'_{t+1}, a') - Q(s'_t
 | Max steps per episode | 150 |
 | Independent runs | 10 |
 
-The full state is `(row, col, water_level, ice_held)`, but the agent indexes only on position. That is the paper's deliberate experimental choice, and the reason the reward plateaus: the Q-value of "return to base" gets averaged over carrying 5 ice and carrying none, and the agent can never prioritize delivery when the colony is nearly dry. `tests/test_agent.py::test_water_and_ice_do_not_change_the_action` pins this behaviour down.
+The full state is `(row, col, water_level, ice_held)`, but I only index the agent's table on
+position. That's the whole point of the experiment, and it's exactly why the reward plateaus:
+the Q-value of "return to base" gets averaged over carrying 5 ice and carrying none, so the agent
+can never learn to prioritize delivery just because the colony is nearly dry.
+`tests/test_agent.py::test_water_and_ice_do_not_change_the_action` checks that this limitation
+is actually there in the code, not just described in the paper.
 
 ## Implementation notes
 
-Where the paper leaves a detail open, this implementation makes the choice explicit rather than silently picking one:
+The paper leaves a few details open, so here's how I resolved each one and why:
 
-- **The ε floor of 0.01 is never reached.** With ×0.9995 over 5000 episodes, ε lands at 0.4 × 0.9995^5000 ≈ **0.033**. Both the decay rate and the floor are implemented exactly as written; the floor simply does not bind within the paper's training budget.
-- **Boundary bumps cost -1, obstacle bumps cost -5.** The reward table prices "Hit Obstacle" separately from "Movement", so a boundary block charges only the movement cost.
-- **The rover's start cell is excluded from feature placement.** The paper does not say so, but any other reading lets the rover start inside an obstacle.
-- **Action 5 at the base skips depletion even with no ice.** Section II-B suspends depletion when "the rover performed Action 5 while at the base", which does not condition on ice actually changing hands.
-- **Terminal transitions drop the bootstrap term.** A dried-out colony has no successor state, so its target is just the reward. Hitting the 150-step cap is truncation, not termination, and still bootstraps.
-- **Ties are broken randomly.** The table starts at all zeros; plain `argmax` would make every unvisited cell return North and give the agent a systematic drift unrelated to anything it learned.
+- **The ε floor of 0.01 never actually gets reached.** With ×0.9995 decay over 5000 episodes, ε
+  lands around 0.4 × 0.9995^5000 ≈ **0.033**. Both the decay rate and the floor are exactly what
+  the paper specifies — the floor just doesn't bind within this training budget.
+- **Boundary bumps cost -1, obstacle bumps cost -5.** The reward table prices "Hit Obstacle"
+  separately from plain "Movement," so bumping into the edge of the grid only costs the movement
+  penalty.
+- **The rover's start cell is excluded when placing features.** The paper doesn't spell this out,
+  but any other reading would occasionally spawn the rover inside an obstacle.
+- **Action 5 at the base skips water depletion even with no ice on board.** Section II-B says
+  depletion is suspended when "the rover performed Action 5 while at the base" — it doesn't
+  condition that on ice actually changing hands, so I took it literally.
+- **Terminal transitions drop the bootstrap term.** Once the colony's dried out there's no
+  successor state, so the target is just the reward. Hitting the 150-step cap is a truncation,
+  not a termination, so that case still bootstraps.
+- **Ties are broken randomly.** The table starts at all zeros, so a plain `argmax` would make
+  every untouched cell return North and give the agent a systematic drift that has nothing to do
+  with anything it actually learned.
 
 ## Tests
 
